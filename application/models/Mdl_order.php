@@ -38,10 +38,6 @@ class Mdl_order extends CI_Model {
 	}
 	
 	public function getOrders(){
-		/*
-		DATE_FORMAT(o.serveTime,'%H:%i') as serveTime,
-		TIME(o.createdOn) as arrivedAt, 
-		*/
 		return $this->db->query("SELECT 
 		o.orderID, 
 		o.customerName,
@@ -50,8 +46,8 @@ class Mdl_order extends CI_Model {
 		o.customerEmail,
 		o.totalValue,
 		o.serveType,
-		o.serveTime as serveTime,
-		o.createdOn as arrivedAt, 
+		DATE_FORMAT(o.serveTime,'%H:%i') as serveTime,
+		TIME(o.createdOn) as arrivedAt, 
 		o.status, 
 		COUNT(op.entryid) as itemsCount
 		FROM orders o

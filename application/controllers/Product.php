@@ -9,7 +9,7 @@ class Product extends CI_Controller {
 		$this->load->model('Mdl_general');
 		$this->load->model('Mdl_product');
 		$this->load->model('Mdl_order');
-		
+		$this->load->model('Mdl_combo');
 	}
 	
 	public function searchProductByName(){
@@ -109,14 +109,7 @@ else{
 
 	public function addNewProductCategory(){
 		if ($this->input->method()){
-			/*
-$this->sendJson(array(
-	"POST"=>$_POST,
-	"FILES"=>$_FILES,
-	"INPUT"=>file_get_contents('php://input'),
-	"result"=>false));
-*/
-			if(empty($_FILES['fileToUpload'])) {
+			if(!$_FILES) {
 				$this->sendJson(array("message"=>"Please add an Image for this category..!","result"=>false));
 			}
 			else{
