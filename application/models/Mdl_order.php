@@ -38,6 +38,10 @@ class Mdl_order extends CI_Model {
 	}
 	
 	public function getOrders(){
+		/*
+		DATE_FORMAT(o.serveTime,'%H:%i') as serveTime,
+		TIME(o.createdOn) as arrivedAt, 
+		*/
 		return $this->db->query("SELECT 
 		o.orderID, 
 		o.customerName,
@@ -46,8 +50,8 @@ class Mdl_order extends CI_Model {
 		o.customerEmail,
 		o.totalValue,
 		o.serveType,
-		DATE_FORMAT(o.serveTime,'%H:%i') as serveTime,
-		TIME(o.createdOn) as arrivedAt, 
+		o.serveTime as serveTime,
+		o.createdOn as arrivedAt, 
 		o.status, 
 		COUNT(op.entryid) as itemsCount
 		FROM orders o
@@ -62,7 +66,6 @@ class Mdl_order extends CI_Model {
 		o.customerAddress,
 		o.customerEmail,
 		o.totalValue, 
-		DATE_FORMAT(o.createdOn,'%d-%m-%Y') as orderedDate,
 		o.status 
 		FROM orders o 
 		WHERE o.orderID='$orderID'")->first_row();
@@ -103,25 +106,5 @@ class Mdl_order extends CI_Model {
 		else{
 			return array("message"=>"Database Error", "result"=>false);
 		}
-	}
-
-	public function getMyOrders($customerEmail){
-		return $this->db->query("SELECT 
-		o.orderID, 
-		o.customerName,
-		o.customerPhone,
-		o.customerAddress,
-		o.customerEmail,
-		o.totalValue,
-		o.serveType,
-		DATE_FORMAT(o.createdOn,'%m-%d') as orderedDate,
-		DATE_FORMAT(o.serveTime,'%H:%i') as serveTime,
-		TIME(o.createdOn) as arrivedAt, 
-		o.status, 
-		COUNT(op.entryid) as itemsCount
-		FROM orders o
-		INNER JOIN orderedProducts op ON op.orderid=o.orderID
-		WHERE o.customerEmail='$customerEmail'
-		GROUP BY o.orderID ORDER BY o.createdOn DESC")->result();
 	}
 }

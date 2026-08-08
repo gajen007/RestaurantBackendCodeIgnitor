@@ -7,29 +7,19 @@ class General extends CI_Controller {
 		header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
 		parent::__construct();
 		$this->load->model('Mdl_general');
+		$this->load->model('Mdl_product');
+		$this->load->model('Mdl_order');
 	}
 
-	public function customersignup(){
-		if (!empty($_POST['name'])&&!empty($_POST['email'])&&!empty($_POST['pwd'])) {
-			$this->sendJson($this->Mdl_general->customersignup($_POST['name'],$_POST['email'],$_POST['pwd']));
+	public function signup(){
+		if (!empty($_POST['userName'])&&!empty($_POST['passWord'])&&!empty($_POST['emailForSignUp'])) {
+			$this->sendJson($this->Mdl_general->signUp($_POST['userName'],$_POST['passWord'],$_POST['emailForSignUp']));
 		}
 	}
 
-	public function customerlogin(){
-		if (!empty($_POST['email'])&&!empty($_POST['pwd'])) {
-			$this->sendJson($this->Mdl_general->customerlogin($_POST['email'],$_POST['pwd']));
-		}
-	}
-	
-    public function adminSignUp(){
-		if (!empty($_POST['name'])&&!empty($_POST['email'])&&!empty($_POST['pwd'])) {
-			$this->sendJson($this->Mdl_general->adminSignUp($_POST['name'],$_POST['email'],$_POST['pwd']));
-		}
-	}
-
-	public function adminLogin(){
-		if (!empty($_POST['email'])&&!empty($_POST['pwd'])) {
-			$this->sendJson($this->Mdl_general->adminLogin($_POST['email'],$_POST['pwd']));
+	public function login(){
+		if (!empty($_POST['userName'])&&!empty($_POST['passWord'])) {
+			$this->sendJson($this->Mdl_general->login($_POST['userName'],$_POST['passWord']));
 		}
 	}
 

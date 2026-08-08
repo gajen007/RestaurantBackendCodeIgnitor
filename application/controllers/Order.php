@@ -15,10 +15,6 @@ class Order extends CI_Controller {
 		$this->sendJson($this->Mdl_order->addNewOrder($_POST['customerName'], $_POST['customerPhone'], $_POST['customerAddress'], $_POST['customerEmail'], $_POST['encodedData'],$_POST['serveType'],$_POST['serveTime']));
 	}
 
-	public function getMyOrders(){
-		$this->sendJson($this->Mdl_order->getMyOrders($_GET['customerEmail']));
-	}
-
 	public function getOrders(){
 		$this->sendJson($this->Mdl_order->getOrders());
 	}
