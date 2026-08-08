@@ -24,11 +24,4 @@ class Mdl_general extends CI_Model {
 		else{ return array("message"=>"Database Error; Failed to Register..!","result"=>false); }
 	}
 	
-	public function getUserIDfromUserName($userEmail){
-		return $this->db->query("SELECT * FROM users WHERE userEmail='$userEmail'")->first_row()->userID;
-	}
-
-	public function getNameOfUserByEmail($userEmail){
-		return $this->db->query("SELECT * FROM users WHERE userEmail='$userEmail'")->first_row()->username;
-	}
 }

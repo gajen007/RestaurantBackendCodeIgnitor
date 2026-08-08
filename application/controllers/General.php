@@ -7,11 +7,8 @@ class General extends CI_Controller {
 		header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding");
 		parent::__construct();
 		$this->load->model('Mdl_general');
-		$this->load->model('Mdl_merchant');
-		$this->load->model('Mdl_customer');
-		$this->load->model('Mdl_store');
 		$this->load->model('Mdl_product');
-		$this->load->model('Mdl_order');
+		
 	}
 
 	public function signup(){
@@ -24,10 +21,6 @@ class General extends CI_Controller {
 		if (!empty($_POST['userName'])&&!empty($_POST['passWord'])) {
 			$this->sendJson($this->Mdl_general->login($_POST['userName'],$_POST['passWord']));
 		}
-	}
-
-	public function getNameOfUserByEmail(){
-		$this->sendJson($this->Mdl_general->getNameOfUserByEmail($_GET['userEmail']));
 	}
 
 	private function sendJson($data) {
