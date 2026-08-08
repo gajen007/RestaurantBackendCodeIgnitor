@@ -8,8 +8,8 @@ class Product extends CI_Controller {
 		parent::__construct();
 		$this->load->model('Mdl_general');
 		$this->load->model('Mdl_product');
-		
-		
+		$this->load->model('Mdl_order');
+		$this->load->model('Mdl_combo');
 	}
 	
 	public function searchProductByName(){
