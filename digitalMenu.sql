@@ -92,7 +92,7 @@ CREATE TABLE `users` (
 --
 -- Dumping data for table `users`
 --
-
+--
 -- Indexes for dumped tables
 --
 
